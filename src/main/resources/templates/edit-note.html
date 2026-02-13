@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Редактирование заметки</title>
+</head>
+<body>
+
+<h2>Редактирование заметки</h2>
+
+<!-- Flash-сообщения -->
+<div th:if="${successMessage}" style="color:green;" th:text="${successMessage}"></div>
+<div th:if="${errorMessage}" style="color:red;" th:text="${errorMessage}"></div>
+
+<form th:action="@{/notes/{userId}/edit/{noteId}(userId=${userId}, noteId=${note.id})}" th:object="${note}" method="post">
+
+    <label>Заголовок:</label>
+    <input type="text" th:field="*{title}">
+    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+
+    <label>Текст:</label>
+    <textarea th:field="*{text}"></textarea>
+    <div th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></div>
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+
+
+</body>
+</html>

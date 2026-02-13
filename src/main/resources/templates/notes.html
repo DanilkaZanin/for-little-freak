@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заметки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; background-color: #f0f0f0; padding: 10px 20px; }
+        header a { margin-left: 10px; padding: 6px 12px; text-decoration: none; color: white; border-radius: 4px; }
+        .news-link { background-color: #007bff; }
+        .logout-link { background-color: #dc3545; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 10px; padding: 10px; background-color: #e9ecef; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Заметки пользователя <span th:text="${session.loggedUser}"/></h2>
+    <div>
+        <a href="/news" class="news-link">Новости</a>
+        <a href="/logout" class="logout-link">Выйти</a>
+    </div>
+</header>
+
+
+<body>
+
+<div th:if="${successMessage}" style="color:green;" th:text="${successMessage}"></div>
+<div th:if="${errorMessage}" style="color:red;" th:text="${errorMessage}"></div>
+
+<!-- Ссылки для сортировки -->
+<div>
+    <span>Сортировать по:</span>
+    <a th:href="@{'/notes/' + ${user.id} + '?sortBy=id'}"
+       th:classappend="${sortBy == 'id'} ? 'selected' : ''">ID</a> |
+    <a th:href="@{'/notes/' + ${user.id} + '?sortBy=title'}"
+       th:classappend="${sortBy == 'title'} ? 'selected' : ''">Заголовку</a> |
+    <a th:href="@{'/notes/' + ${user.id} + '?sortBy=createdAt'}"
+       th:classappend="${sortBy == 'createdAt'} ? 'selected' : ''">Дате создания</a>
+</div>
+
+<hr>
+<!-- Список заметок -->
+<ul>
+    <li th:each="note : ${notes}">
+        <strong th:text="${note.title}">Заголовок</strong>: <span th:text="${note.text}">Текст</span>
+
+        <!-- Кнопка редактирования -->
+        <a th:href="@{'/notes/' + ${user.id} + '/edit/' + ${note.id}}"
+           style="margin-left:10px; padding:4px 8px; background-color:#2196F3; color:white; text-decoration:none; border-radius:3px;">
+            Редактировать
+        </a>
+
+        <!-- Кнопка удаления -->
+        <form th:action="@{'/notes/' + ${user.id} + '/delete/' + ${note.id}}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="margin-left:10px; padding:4px 8px; background-color:#f44336; color:white; border:none; border-radius:3px;"
+                    onclick="return confirm('Вы уверены, что хотите удалить заметку?');">
+                Удалить
+            </button>
+        </form>
+
+        <br> <br>
+    </li>
+</ul>
+
+<hr>
+
+<!-- Кнопка перехода к форме добавления заметки -->
+<a th:href="@{'/notes/' + ${user.id} + '/create'}">
+    <button type="button">Добавить новую заметку</button>
+</a>
+</body>
+</html>

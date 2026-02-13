@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Добавить заметку</title>
+</head>
+<body>
+
+<h2>Новая заметка</h2>
+
+<form th:action="@{/notes/{id}/add(id=${userId})}" th:object="${noteRequest}" method="post">
+
+    <label>Заголовок:</label>
+    <input type="text" th:field="*{title}">
+    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+
+    <label>Текст:</label>
+    <textarea th:field="*{text}"></textarea>
+    <div th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></div>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+</body>
+</html>

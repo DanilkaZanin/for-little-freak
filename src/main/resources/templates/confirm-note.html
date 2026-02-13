@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Подтверждение заметки</title>
+</head>
+<body>
+
+<h2>Подтвердите создание заметки</h2>
+
+<p><strong>Заголовок:</strong></p>
+<p th:text="${note.title}">title</p>
+
+<p><strong>Текст:</strong></p>
+<p th:text="${note.text}">text</p>
+
+<hr>
+
+<form th:action="@{/notes/commit}" method="post">
+    <button type="submit">Сохранить</button>
+</form>
+
+<form th:action="@{/notes/cancel}" method="post" style="margin-top:10px;">
+    <button type="submit">Отменить</button>
+</form>
+
+</body>
+</html>

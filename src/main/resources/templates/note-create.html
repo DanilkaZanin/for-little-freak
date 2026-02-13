@@ -1,0 +1,39 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заметки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; background-color: #f0f0f0; padding: 10px 20px; }
+        header a { margin-left: 10px; padding: 6px 12px; text-decoration: none; color: white; border-radius: 4px; }
+        .news-link { background-color: #007bff; }
+        .logout-link { background-color: #dc3545; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 10px; padding: 10px; background-color: #e9ecef; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Заметки пользователя <span th:text="${session.loggedUser}"/></h2>
+    <div>
+        <a href="/news" class="news-link">Новости</a>
+        <a href="/logout" class="logout-link">Выйти</a>
+    </div>
+</header>
+
+<h3>Добавить заметку</h3>
+
+<form th:action="@{/notes/create/preview}"
+      th:object="${state}"
+      method="post">
+
+    <input type="hidden" th:field="*{userId}"/>
+
+    <label>Заголовок</label>
+    <input th:field="*{draft.title}"/>
+
+    <label>Текст</label>
+    <textarea th:field="*{draft.text}"></textarea>
+
+    <button type="submit">Далее</button>
+</form>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение создания заметки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center;
+            background-color: #f0f0f0; padding: 10px 20px; }
+        .confirmation-box { border: 1px solid #ccc; padding: 20px; margin: 20px 0; }
+        .form-actions { margin-top: 20px; }
+        button { padding: 8px 16px; margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Заметки пользователя <span th:text="${session.loggedUser}"/></h2>
+    <div>
+        <a href="/news" class="news-link">Новости</a>
+        <a href="/logout" class="logout-link">Выйти</a>
+    </div>
+</header>
+
+<h3>Подтверждение создания заметки</h3>
+
+<div class="confirmation-box">
+    <h4>Заголовок:</h4>
+    <p th:text="${state.draft.title}"></p>
+
+    <h4>Текст:</h4>
+    <p th:text="${state.draft.text}"></p>
+</div>
+
+<!-- Форма для подтверждения с hidden полями -->
+<form th:action="@{/notes/create/commit}"
+      th:object="${state}"
+      method="post">
+
+    <!-- Hidden поля для передачи данных -->
+    <input type="hidden" th:field="*{userId}" />
+    <input type="hidden" th:field="*{draft.title}" />
+    <input type="hidden" th:field="*{draft.text}" />
+
+    <div class="form-actions">
+        <button type="submit">Подтвердить создание</button>
+    </div>
+</form>
+
+<!-- Форма для отмены -->
+<form th:action="@{/notes/create/cancel}" method="post">
+    <button type="submit">Отменить и вернуться</button>
+</form>
+
+</body>
+</html>
